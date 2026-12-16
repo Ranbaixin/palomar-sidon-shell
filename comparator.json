@@ -1,0 +1,40 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Circumradii.sidon_energy",
+    "Circumradii.localized_energy",
+    "Circumradii.localized_sidon",
+    "Circumradii.coset_ball",
+    "Circumradii.symmetric_shifts",
+    "Circumradii.thin_shell",
+    "Circumradii.parallelogram_of_not_sidon",
+    "Circumradii.repeated_radius",
+    "Circumradii.sidon_of_rainbow",
+    "Circumradii.shell_obstruction",
+    "Circumradii.planar_projection",
+    "Circumradii.planar_obstruction",
+    "Circumradii.threshold_gt",
+    "Circumradii.planar_shell",
+    "Circumradii.select_fiber",
+    "Circumradii.lattice_obstruction",
+    "Circumradii.shell_bin",
+    "Circumradii.sampling_budget",
+    "Circumradii.annulus_obstruction",
+    "Circumradii.mem_integerBall",
+    "Circumradii.integer_ball_obstruction",
+    "Circumradii.lattice_point_bounds",
+    "Circumradii.volume_obstruction",
+    "Circumradii.even_dimension",
+    "Circumradii.scaled_unit_volume",
+    "Circumradii.choose_radius",
+    "Circumradii.explicit_obstruction",
+    "Circumradii.explicit_lower_bound",
+    "Circumradii.asymptotic_lower_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

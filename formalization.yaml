@@ -1,0 +1,70 @@
+version: "v0.4"
+project:
+  name: "A lower bound for distinct circumradii in the plane"
+  description: "For each integer k ≥ 64^32 we construct a finite planar set with no three points collinear and no four concyclic. It has at least k points and at least k² log log k / (640000000000000 log k) points. Every k-point subset contains a parallelogram and two different triples with equal circumradii. This gives a lower bound of order k² log log k / log k for the distinct-circumradii threshold. The proof combines a localized Sidon estimate, finite-field averaging on a thin lattice shell, a projection to the plane and explicit estimates in even dimension."
+  authors: ["Ranbaixin"]
+  responsible_maintainers: ["Ranbaixin"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52C10", "11B30"]
+sources:
+  - title: "A lower bound for the distinct circumradii problem"
+    type: "paper"
+    location: "https://github.com/Ranbaixin/distinct-circumradii-lower-bound/blob/5fe4bea576d09f87afb7f7a8319f263b048c546f/PAPER.md"
+    authors: ["Ranbaixin"]
+    relationship: "adapts"
+    note: "Formalizes the main lower bound and its geometric construction. The formal proof uses shell-point averaging, a planar shear, even dimensions and explicit constants."
+  - title: "Erdős Problem 827"
+    type: "web discussion"
+    relationship: "background"
+    location: "https://www.erdosproblems.com/827"
+    note: "Motivation for the distinct circumradii threshold."
+  - title: "Erdős Problems wiki, Problem 827"
+    type: "web discussion"
+    relationship: "background"
+    location: "https://erdosproblems.ai/wiki/problems/discrete_geometry/E0827"
+    note: "Secondary account attributing the repeated-difference and projection strategy to SamKorsky. The original forum post was unavailable for direct inspection."
+  - title: "Sidon sets in N^d"
+    type: "paper"
+    relationship: "background"
+    location: "https://matematicas.uam.es/~franciscojavier.cilleruelo/Preprints/Sidon%20in%20Nd.pdf#page=4"
+    note: "Lemma 2.1 gives the translation energy method. Localization to a smaller ball is essential here."
+    authors: ["Javier Cilleruelo"]
+  - title: "An improved construction of progression-free sets"
+    type: "paper"
+    relationship: "background"
+    location: "https://arxiv.org/abs/0801.4310"
+    note: "Thin annuli in additive constructions. The separation mechanism here comes from a finite quotient."
+    authors: ["Michael Elkin"]
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/261260"
+    relationship: "other"
+    note: "Finite search for a threshold at each parameter. This development constructs obstructions from geometric data. Compared at 9859f88b188c4fc88ba67d04864e4cc5c1ef2045. No proof code was taken from this submission."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000109&version=1"
+    relationship: "other"
+    note: "An upper bound at k = 5. The present criterion gives lower bounds with k variable."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000030&version=1"
+    relationship: "other"
+    note: "A different extremal question about the number of distinct radii among five points."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000049&version=1"
+    relationship: "other"
+    note: "Upper bounds for Sidon sets in integer intervals. The geometric application here uses localized translations in an inner product space."
+status:
+  scope: "The construction and the asymptotic lower bound for every forcing size, with an explicit range and constant. The exact threshold, its optimal order and a proof of finiteness are outside the scope."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["Classical.choice", "Quot.sound", "propext"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6.3 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.35.0 and Mathlib with offline kernel and comparator checks."
+      prompting_notes: "An agent developed proofs from the released manuscript. A separate coordinating session checked statements, scope, build and replay."
+fidelity:
+  divergences: "The sampling averages over a shell point and a linear functional. It requires u + R < p to separate shell points from other enlarged-ball points. A finite avoidance argument and a shear give general position. The proof takes the largest even d with d^(d/2) ≤ k and uses the even-dimensional ball formula, factorial bounds and a different set of constants."
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex"]
+  notes: "Independent agent review of the underlying paper, followed by comparison of the formal statements with the cited sections and local verification. No human peer review is claimed."
